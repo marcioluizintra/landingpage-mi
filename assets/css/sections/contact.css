@@ -1,0 +1,270 @@
+/* ==========================================================================
+   Seção · Contato (canais + formulário que abre o WhatsApp)
+   ========================================================================== */
+
+.contact {
+  overflow: clip;
+  background:
+    radial-gradient(680px 380px at 8% 92%, var(--primary-soft) 0%, transparent 70%),
+    var(--bg);
+}
+
+.contact__panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(26px, 4vw, 54px);
+  padding: clamp(22px, 3.6vw, 52px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: clamp(28px, 3.4vw, 44px);
+  background: var(--gradient-deep);
+  color: #fff;
+  box-shadow: 0 46px 96px -46px rgba(7, 48, 130, 0.72);
+  isolation: isolate;
+}
+
+.contact__panel::before {
+  content: "";
+  position: absolute;
+  top: -170px;
+  left: -140px;
+  z-index: -1;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(125, 211, 252, 0.32), transparent 68%);
+  pointer-events: none;
+}
+
+.contact__panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(140deg, #000 0%, transparent 58%);
+  mask-image: linear-gradient(140deg, #000 0%, transparent 58%);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* ------------------------------- Coluna info ------------------------------ */
+
+.contact__info {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(4px, 1.2vw, 16px) 0;
+}
+
+.contact__panel .section-title {
+  color: #fff;
+}
+
+.contact__lead {
+  max-width: 46ch;
+  margin-top: 16px;
+  color: #c4dcff;
+  font-size: clamp(1rem, 1.25vw, 1.08rem);
+  line-height: 1.75;
+}
+
+.contact__channels {
+  display: grid;
+  gap: 10px;
+  margin-top: clamp(24px, 3vw, 34px);
+}
+
+.contact__channel {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 11px 14px 11px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 17px;
+  background: rgba(255, 255, 255, 0.07);
+  color: inherit;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.35s var(--ease-out);
+}
+
+a.contact__channel:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.13);
+  transform: translateX(4px);
+}
+
+.contact__channel-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border: 1px solid rgba(143, 212, 255, 0.2);
+  border-radius: 13px;
+  background: rgba(143, 212, 255, 0.15);
+  color: #9ad8ff;
+}
+
+.contact__channel-icon .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.contact__channel-text {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.contact__channel-text strong {
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.contact__channel-text span {
+  color: #b9d4f7;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.contact__channel > .icon:last-child {
+  width: 17px;
+  height: 17px;
+  margin-left: auto;
+  flex: none;
+  color: #8fd4ff;
+  transition: transform 0.3s var(--ease-out);
+}
+
+a.contact__channel:hover > .icon:last-child {
+  transform: translate(2px, -2px);
+}
+
+.contact__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: auto;
+  padding-top: 24px;
+  color: #a9cdf6;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.contact__foot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.contact__foot .icon {
+  width: 15px;
+  height: 15px;
+  color: #8fd4ff;
+}
+
+/* ------------------------------- Cartão do form ---------------------------- */
+
+.contact__card {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  padding: clamp(20px, 2.6vw, 32px);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 30px 70px -32px rgba(0, 10, 35, 0.65);
+}
+
+.contact__status {
+  margin-bottom: 14px;
+  padding: 6px 11px;
+  font-size: 0.69rem;
+}
+
+.contact__card-head {
+  margin-bottom: 20px;
+}
+
+.contact__card-head h3 {
+  color: var(--text-strong);
+  font-size: clamp(1.3rem, 2vw, 1.52rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.contact__card-head p {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.62;
+}
+
+.form__consent {
+  display: grid;
+  gap: 7px;
+}
+
+.form__consent .field__error {
+  padding-left: 31px;
+}
+
+.contact__card .form__success {
+  margin-top: 4px;
+}
+
+/* ------------------------------ Responsivo ------------------------------- */
+
+@media (max-width: 980px) {
+  .contact__panel {
+    grid-template-columns: 1fr;
+  }
+
+  .contact__foot {
+    margin-top: 0;
+  }
+
+  .contact__lead {
+    max-width: 60ch;
+  }
+}
+
+@media (max-width: 620px) {
+  .contact__panel {
+    padding: 20px 16px 16px;
+    border-radius: 28px;
+  }
+
+  .contact__info {
+    padding: 8px 6px 2px;
+  }
+
+  .contact__card {
+    padding: 20px 16px;
+    border-radius: 22px;
+  }
+
+  .contact__channel {
+    padding: 10px 12px 10px 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .contact__channel-icon {
+    width: 38px;
+    height: 38px;
+  }
+}

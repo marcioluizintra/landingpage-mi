@@ -1,0 +1,32 @@
+/* ==========================================================================
+   Marcelo Intra · Landing Page
+   Ponto de entrada de estilos — cada import corresponde a uma camada do
+   design system (tokens, base, UI, layout e seções).
+   ========================================================================== */
+
+@import url("fonts.css");
+@import url("tokens.css");
+@import url("base.css");
+@import url("animations.css");
+
+/* UI */
+@import url("ui/buttons.css");
+@import url("ui/badges.css");
+@import url("ui/forms.css");
+
+/* Layout */
+@import url("layout/header.css");
+@import url("layout/footer.css");
+@import url("layout/floating.css");
+
+/* Seções */
+@import url("sections/hero.css");
+@import url("sections/partners.css");
+@import url("sections/about.css");
+@import url("sections/solutions.css");
+@import url("sections/achievements.css");
+@import url("sections/timeline.css");
+@import url("sections/marketing.css");
+@import url("sections/process.css");
+@import url("sections/faq.css");
+@import url("sections/contact.css");

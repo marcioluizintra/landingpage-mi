@@ -1,0 +1,218 @@
+/* ==========================================================================
+   Layout · Footer institucional (sempre ao final da página) + redes sociais
+   ========================================================================== */
+
+.site-footer {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(760px 340px at 8% 0%, rgba(30, 123, 255, 0.18), transparent 66%),
+    radial-gradient(640px 300px at 92% 100%, rgba(61, 183, 245, 0.1), transparent 68%),
+    var(--footer-bg);
+  color: var(--footer-text);
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(91, 164, 255, 0.85), transparent);
+}
+
+.footer__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.8fr) minmax(0, 1.05fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 4.5vw, 56px);
+  padding-block: 72px 52px;
+}
+
+.brand--footer .brand__mark::after {
+  border-color: var(--footer-bg);
+}
+
+.brand--footer .brand__text strong {
+  color: var(--footer-heading);
+}
+
+.brand--footer .brand__text small {
+  color: var(--footer-muted);
+}
+
+.footer__about {
+  max-width: 38ch;
+  margin: 18px 0 24px;
+  color: var(--footer-text);
+  font-size: 0.93rem;
+  line-height: 1.72;
+}
+
+.footer__title {
+  margin-bottom: 18px;
+  color: var(--footer-heading);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.footer__col ul {
+  display: grid;
+  gap: 4px;
+}
+
+.footer__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 0;
+  color: var(--footer-link);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  transition: color 0.25s ease, transform 0.3s var(--ease-out);
+}
+
+.footer__link .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--footer-icon);
+}
+
+.footer__link:hover {
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+.footer__cta-text {
+  margin-bottom: 18px;
+  color: var(--footer-text);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  padding-block: 24px 30px;
+  border-top: 1px solid var(--footer-border);
+  color: var(--footer-muted);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.footer__legal {
+  max-width: 760px;
+  color: var(--footer-muted);
+  font-size: 0.76rem;
+  line-height: 1.65;
+}
+
+/* --------------------------- Redes sociais (ícones) --------------------- */
+
+.social-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+
+.social-link {
+  --social: #4c9aff;
+  --social-glow: rgba(76, 154, 255, 0.55);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--footer-border);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.045);
+  color: #c7d7ef;
+  transition:
+    transform 0.35s var(--ease-spring),
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.social-link .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.social-link:hover,
+.social-link:focus-visible {
+  border-color: transparent;
+  background: var(--social);
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -10px var(--social-glow);
+}
+
+.social-link[data-network="instagram"] {
+  --social: #d62976;
+  --social-glow: rgba(214, 41, 118, 0.6);
+}
+
+.social-link[data-network="facebook"] {
+  --social: #1877f2;
+  --social-glow: rgba(24, 119, 242, 0.6);
+}
+
+.social-link[data-network="x"] {
+  --social: #eaf3ff;
+  --social-glow: rgba(234, 243, 255, 0.35);
+}
+
+.social-link[data-network="x"]:hover,
+.social-link[data-network="x"]:focus-visible {
+  color: #071426;
+}
+
+.social-link[data-network="linkedin"] {
+  --social: #0a66c2;
+  --social-glow: rgba(10, 102, 194, 0.6);
+}
+
+.social-link[data-network="youtube"] {
+  --social: #ff0033;
+  --social-glow: rgba(255, 0, 51, 0.55);
+}
+
+.social-link[data-network="whatsapp"] {
+  --social: #22c55e;
+  --social-glow: rgba(34, 197, 94, 0.6);
+}
+
+/* ------------------------------ Responsivo ------------------------------- */
+
+@media (max-width: 980px) {
+  .footer__top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-block: 58px 40px;
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer__top {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-block: 50px 34px;
+  }
+
+  .footer__bottom {
+    justify-content: flex-start;
+  }
+
+  .mobile-menu__socials .social-link:hover {
+    color: #fff;
+  }
+}
