@@ -84,7 +84,7 @@
   font-weight: 600;
   line-height: 1.2;
   box-shadow: var(--shadow-sm);
-  transition: border-color 0.25s ease, transform 0.3s var(--ease-out), box-shadow 0.3s ease;
+  transition: border-color 0.25s var(--ease-out), transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
 }
 
 .hero__badge:hover {
@@ -268,7 +268,11 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.24);
   isolation: isolate;
   transform: rotateY(calc(var(--px) * 4deg)) rotateX(calc(var(--py) * -4deg));
-  transition: transform 0.25s ease-out;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.hero-card:active {
+  transform: scale(0.97);
 }
 
 .hero-card::before {
@@ -632,11 +636,17 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   transform: translateX(-50%);
-  transition: color 0.25s ease;
+  transition: color 0.25s var(--ease-out);
 }
 
 .hero__scroll:hover {
   color: var(--primary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero__scroll:hover {
+    transform: scale(1.05);
+  }
 }
 
 .hero__mouse {

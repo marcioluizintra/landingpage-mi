@@ -28,6 +28,9 @@
     var toast = document.createElement("div");
     toast.className = "toast" + (opts.type === "success" ? " toast--success" : "");
     toast.setAttribute("role", "status");
+    // Estilos iniciais para transition de entrada (biblioteca Sonner-inspired)
+    toast.setAttribute("data-starting-style", "opacity: 0; transform: scale(0.97)");
+    toast.setAttribute("data-ending-style", "opacity: 0; transform: scale(0.97) translateY(10px)");
 
     var icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     icon.setAttribute("class", "icon");
@@ -47,15 +50,22 @@
     toast.appendChild(text);
     region.appendChild(toast);
 
+    // Trigger entrada: navegador anima do estilo inicial para .visible
+    requestAnimationFrame(function () {
+      toast.classList.add("visible");
+    });
+
     var removeTimer = null;
 
     function dismiss() {
       if (!toast.parentNode) return;
       window.clearTimeout(removeTimer);
+      toast.classList.remove("visible");
       toast.classList.add("is-leaving");
+      // Remove após a duração da transition de saída (400ms)
       window.setTimeout(function () {
         if (toast.parentNode) toast.parentNode.removeChild(toast);
-      }, 320);
+      }, 400);
     }
 
     /* Limita a dois toasts simultâneos para não cobrir o conteúdo. */

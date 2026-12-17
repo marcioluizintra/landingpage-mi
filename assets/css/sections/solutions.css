@@ -30,9 +30,9 @@
   box-shadow: var(--shadow-sm);
   isolation: isolate;
   transition:
-    transform 0.45s var(--ease-out),
-    border-color 0.3s ease,
-    box-shadow 0.4s ease;
+    transform 0.3s var(--ease-out),
+    border-color 0.3s var(--ease-out),
+    box-shadow 0.3s var(--ease-out);
 }
 
 .solution-card::before {
@@ -73,7 +73,7 @@
   border-radius: 16px;
   background: var(--primary-soft);
   color: var(--primary);
-  transition: transform 0.45s var(--ease-spring), background-color 0.3s ease, color 0.3s ease;
+  transition: transform 0.3s var(--ease-out), background-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
 }
 
 .solution-card__icon .icon {
@@ -124,13 +124,13 @@
   color: var(--primary);
   font-size: 0.86rem;
   font-weight: 600;
-  transition: gap 0.3s var(--ease-out), color 0.25s ease;
+  transition: gap 0.25s var(--ease-out), color 0.25s var(--ease-out);
 }
 
 .solution-card__link .icon {
   width: 16px;
   height: 16px;
-  transition: transform 0.3s var(--ease-out);
+  transition: transform 0.25s var(--ease-out);
 }
 
 .solution-card__link:hover {

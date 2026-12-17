@@ -22,17 +22,17 @@
   user-select: none;
   isolation: isolate;
   transition:
-    transform 0.35s var(--ease-out),
-    box-shadow 0.35s ease,
-    background-color 0.3s ease,
-    border-color 0.3s ease,
-    color 0.3s ease;
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out),
+    background-color 0.25s var(--ease-out),
+    border-color 0.25s var(--ease-out),
+    color 0.25s var(--ease-out);
 }
 
 .btn .icon {
   width: 18px;
   height: 18px;
-  transition: transform 0.35s var(--ease-out);
+  transition: transform 0.25s var(--ease-out);
 }
 
 .btn:hover .icon--arrow {
@@ -40,7 +40,7 @@
 }
 
 .btn:active {
-  transform: translateY(1px) scale(0.99);
+  transform: scale(0.97);
 }
 
 .btn[disabled],
@@ -165,13 +165,13 @@
   color: var(--primary);
   font-size: 0.9rem;
   font-weight: 600;
-  transition: gap 0.3s var(--ease-out), color 0.3s ease;
+  transition: gap 0.25s var(--ease-out), color 0.25s var(--ease-out);
 }
 
 .link-arrow .icon {
   width: 16px;
   height: 16px;
-  transition: transform 0.3s var(--ease-out);
+  transition: transform 0.25s var(--ease-out);
 }
 
 .link-arrow:hover {
